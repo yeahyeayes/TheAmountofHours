@@ -28,38 +28,36 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.01em;
+  gap: 0.02em;
 }
 
 .char-slot {
   position: relative;
-  display: inline-block;
-  min-width: 0.55ch;
+  display: inline-grid;
+  place-items: center;
   transform: translate3d(0, var(--bob-y, 0px), 0);
   will-change: transform;
 }
 
 .char-slot.is-space {
-  min-width: 0.45ch;
+  width: 0.45ch;
 }
 
 .char-glyph {
+  grid-area: 1 / 1;
   position: relative;
-  display: inline-block;
   z-index: 3;
   transform-origin: 50% 50%;
 }
 
 .char-afterimage {
-  position: absolute;
-  inset: 0;
-  display: inline-block;
+  grid-area: 1 / 1;
+  position: relative;
   pointer-events: none;
   color: #fff;
   z-index: 2;
   opacity: calc(var(--ghost-alpha, 0.25) * var(--trail-fade, 1));
   transform: translate3d(0, var(--ghost-offset, 10px), 0);
-  filter: blur(var(--ghost-blur, 0px));
 }
 
 #counter.is-switching .char-glyph {
